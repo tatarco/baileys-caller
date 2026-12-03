@@ -60,6 +60,8 @@ export declare const resampleLinear: (pcm: Float32Array, from: number, to: numbe
 export declare class VoipClient extends EventEmitter {
     #private;
     get engine(): WasmEngine | null;
+    /** The underlying Baileys socket, for sending ordinary messages (text, polls) on the same connection. */
+    get sock(): any;
     constructor(config: VoipSdkConfig);
     /** Connect to WhatsApp and bring up the WASM VoIP stack. */
     connect: () => Promise<void>;

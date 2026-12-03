@@ -178,6 +178,8 @@ export class VoipClient extends EventEmitter {
     #config;
     #engine = null;
     get engine() { return this.#engine; }
+    /** The underlying Baileys socket, for sending ordinary messages (text, polls) on the same connection. */
+    get sock() { return this.#sock; }
     #relay = null;
     #signaling = null;
     #sock = null;

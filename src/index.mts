@@ -189,6 +189,8 @@ export class VoipClient extends EventEmitter {
   readonly #config: VoipSdkConfig;
   #engine: WasmEngine | null = null;
   get engine(): WasmEngine | null { return this.#engine; }
+  /** The underlying Baileys socket, for sending ordinary messages (text, polls) on the same connection. */
+  get sock() { return this.#sock; }
   #relay: RelayRtcTransport | null = null;
   #signaling: SignalingBridge | null = null;
   #sock: any = null;
